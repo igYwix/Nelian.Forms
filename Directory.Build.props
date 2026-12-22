@@ -7,6 +7,8 @@
     <Authors>Nelian</Authors>
     <Product>Nelian.Forms</Product>
     <Copyright>Nelian</Copyright>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/igYwix/Nelian.Forms</PackageProjectUrl>
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <!-- Windows-only APIs must be guarded. -->

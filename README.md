@@ -368,3 +368,9 @@ New controls get their C# fields at the next build. `NELIAN_FORMS_HOTRELOAD=0` t
 dotnet run --project samples/Gallery
 dotnet test tests/Nelian.Forms.Tests
 ```
+
+## License
+
+[Mozilla Public License 2.0](LICENSE). You can use Nelian.Forms in any app, open or closed source. If you distribute
+changed versions of its files, those files must stay open under the same license. The project and form files that
+`nforms` creates for you, and the code generated from your forms, are yours to use as you like.
