@@ -1,0 +1,15 @@
+{
+  "form": "Gallery.AboutForm",
+  "title": "About",
+  "width": 360,
+  "height": 200,
+  "resizable": false,
+  "acceptButton": "btnOk",
+  "cancelButton": "btnClose",
+  "controls": [
+    { "id": "lblTitle", "type": "Label", "text": "Nelian.Forms Gallery", "variant": "subtitle", "x": 24, "y": 24 },
+    { "id": "lblText", "type": "Label", "text": "A WinForms-style sample: menus, tabs, grid, dialogs, timer.", "variant": "caption", "x": 24, "y": 60, "width": 312 },
+    { "id": "btnClose", "type": "Button", "text": "Close", "x": 148, "y": 148, "width": 92, "anchor": "bottom,right", "dialogResult": "cancel" },
+    { "id": "btnOk", "type": "Button", "text": "OK", "variant": "accent", "x": 248, "y": 148, "width": 92, "anchor": "bottom,right", "dialogResult": "ok" }
+  ]
+}

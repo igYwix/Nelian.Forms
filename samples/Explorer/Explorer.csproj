@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- In this repo the sample uses project references; apps use the Nelian.Forms package instead. -->
+  <Import Project="..\..\build\Nelian.Forms.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Nelian.Forms\Nelian.Forms.csproj" />
+    <ProjectReference Include="..\..\src\Nelian.Forms.Generator\Nelian.Forms.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    
+  </ItemGroup>
+</Project>

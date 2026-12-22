@@ -1,0 +1,30 @@
+{
+  "form": "Showcase.MainForm",
+  "title": "Showcase",
+  "width": 980, "height": 640,
+  "events": { "Load": "OnLoad" },
+  "controls": [
+    { "id": "lblForm", "type": "Label", "text": "Sign up", "variant": "subtitle", "x": 24, "y": 20 },
+    { "id": "txtName", "type": "TextBox", "placeholder": "Name", "x": 24, "y": 60, "width": 260, "events": { "Validating": "OnValidateName" } },
+    { "id": "mtbPhone", "type": "MaskedTextBox", "mask": "(000) 000-0000", "x": 24, "y": 104, "width": 260, "events": { "TextChanged": "OnPhone" } },
+    { "id": "cmbCity", "type": "ComboBox", "x": 24, "y": 148, "width": 260, "placeholder": "City" },
+    { "id": "clbTopics", "type": "CheckedListBox", "items": [ "News", "Updates", "Offers" ], "checkedIndices": [ 0 ], "x": 24, "y": 192, "width": 260, "height": 120, "events": { "ItemCheck": "OnTopic" } },
+    { "id": "cal", "type": "MonthCalendar", "x": 24, "y": 324, "width": 260, "events": { "DateChanged": "OnDate" } },
+    { "id": "errors", "type": "ErrorProvider" },
+    { "id": "btnAdd", "type": "Button", "text": "Add card", "variant": "accent", "x": 320, "y": 20, "events": { "Click": "OnAddCard" } },
+    { "id": "btnClear", "type": "Button", "text": "Clear cards", "x": 448, "y": 20, "events": { "Click": "OnClearCards" } },
+    { "id": "btnColor", "type": "Button", "text": "Color…", "x": 600, "y": 20, "events": { "Click": "OnColor" } },
+    { "id": "btnFont", "type": "Button", "text": "Font…", "x": 716, "y": 20, "events": { "Click": "OnFont" } },
+    { "id": "btnCopy", "type": "Button", "text": "Copy log", "x": 832, "y": 20, "events": { "Click": "OnCopy" } },
+    { "id": "btnBig", "type": "Button", "text": "10k rows", "x": 600, "y": 160, "events": { "Click": "OnBig" } },
+    { "id": "btnFilter", "type": "Button", "text": "Filter…", "x": 600, "y": 64, "flyout": "flyFilter" },
+    { "id": "flyFilter", "type": "Flyout", "x": 600, "y": 100, "width": 260, "height": 112, "events": { "Closed": "OnFilterClosed" }, "children": [
+      { "id": "txtFilter", "type": "TextBox", "placeholder": "Search cities", "x": 12, "y": 12, "width": 236 },
+      { "id": "btnApply", "type": "Button", "text": "Apply", "variant": "accent", "x": 136, "y": 64, "width": 112, "events": { "Click": "OnApplyFilter" } } ] },
+    { "id": "expMore", "type": "Expander", "text": "More options", "description": "Collapsed by default", "expanded": false, "x": 720, "y": 64, "width": 236, "height": 140, "children": [
+      { "id": "chkBeta", "type": "CheckBox", "text": "Beta features", "x": 16, "y": 12 } ] },
+    { "id": "flowCards", "type": "FlowLayoutPanel", "x": 320, "y": 64, "width": 270, "height": 150, "autoScroll": true, "surface": "card", "padding": "8px", "anchor": "top,left,right" },
+    { "id": "grid", "type": "DataGrid", "readOnly": false, "events": { "CellValueChanged": "OnCellEdited" }, "x": 320, "y": 228, "width": 636, "height": 180, "anchor": "top,left,right" },
+    { "id": "rtbLog", "type": "RichTextBox", "readOnly": true, "allowDrop": true, "events": { "DragDrop": "OnDropOnLog" }, "x": 320, "y": 422, "width": 636, "height": 194, "anchor": "top,bottom,left,right", "style": { "fontFamily": "Cascadia Mono, Consolas, monospace", "fontSize": 12 } }
+  ]
+}

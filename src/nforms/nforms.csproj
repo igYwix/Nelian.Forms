@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- `dotnet tool install -g nforms`: new / check / bind / open from the command line. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>nforms</ToolCommandName>
+    <PackageId>nforms</PackageId>
+    <Description>Nelian.Forms command line: create forms, check schemas, bind events to handler stubs.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nelian.Forms.Design\Nelian.Forms.Design.csproj" />
+  </ItemGroup>
+</Project>

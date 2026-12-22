@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Nelian.Forms runtime: a Photino window that renders a *.pui.json form and routes events to C#.
+    The package also carries the source generator (analyzers/dotnet/cs) and build/Nelian.Forms.props.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Nelian.Forms</RootNamespace>
+    <PackageId>Nelian.Forms</PackageId>
+    <Description>WinForms-style C# desktop forms on Photino: design in *.pui.json, handle events in a partial class.</Description>
+    <PackageTags>photino;desktop;forms;webview;winforms</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Photino.NET" Version="4.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Runtime\runtime.js" LogicalName="Nelian.Forms.runtime.js" />
+    <EmbeddedResource Include="Runtime\runtime.css" LogicalName="Nelian.Forms.runtime.css" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Schema rules shared with the generator (hot reload validates with them). -->
+    <Compile Include="..\Nelian.Forms.Generator\Shared\*.cs" Link="Schema\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nelian.Forms.Tests" />
+  </ItemGroup>
+
+  <!-- Ship the generator inside this package. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nelian.Forms.Generator\Nelian.Forms.Generator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="..\Nelian.Forms.Generator\bin\$(Configuration)\netstandard2.0\Nelian.Forms.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\..\build\Nelian.Forms.props" Pack="true" PackagePath="build/Nelian.Forms.props" />
+    <None Include="..\..\build\Nelian.Forms.props" Pack="true" PackagePath="buildTransitive/Nelian.Forms.props" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <PropertyGroup>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+</Project>

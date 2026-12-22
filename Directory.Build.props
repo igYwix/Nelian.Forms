@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.8.3</Version>
+    <Authors>Nelian</Authors>
+    <Product>Nelian.Forms</Product>
+    <Copyright>Nelian</Copyright>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Windows-only APIs must be guarded. -->
+    <WarningsAsErrors>$(WarningsAsErrors);CA1416</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

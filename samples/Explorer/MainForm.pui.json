@@ -1,0 +1,35 @@
+{
+  "form": "Explorer.MainForm",
+  "title": "Explorer",
+  "width": 960, "height": 600, "minWidth": 520, "minHeight": 320,
+  "events": { "Load": "OnLoad" },
+  "controls": [
+    { "id": "tools", "type": "ToolStrip", "children": [
+      { "id": "tbUp", "type": "ToolStripButton", "text": "Up", "icon": "\uE74A", "events": { "Click": "OnUp" } },
+      { "id": "tbRefresh", "type": "ToolStripButton", "text": "Refresh", "icon": "\uE72C", "displayStyle": "icon", "tooltip": "Refresh", "events": { "Click": "OnRefresh" } },
+      { "id": "tbSep1", "type": "ToolStripSeparator" },
+      { "id": "tbDetails", "type": "ToolStripButton", "text": "Details", "icon": "\uE8EF", "checked": true, "events": { "Click": "OnView" } },
+      { "id": "tbList", "type": "ToolStripButton", "text": "List", "icon": "\uEA37", "events": { "Click": "OnView" } },
+      { "id": "tbIcons", "type": "ToolStripButton", "text": "Icons", "icon": "\uE8A9", "events": { "Click": "OnView" } },
+      { "id": "tbTiles", "type": "ToolStripButton", "text": "Tiles", "icon": "\uECA5", "events": { "Click": "OnView" } },
+      { "id": "tbSep2", "type": "ToolStripSeparator" },
+      { "id": "tbHidden", "type": "ToolStripButton", "text": "Hidden files", "icon": "\uE7B3", "checkOnClick": true, "events": { "CheckedChanged": "OnRefresh" } }
+    ] },
+    { "id": "status", "type": "StatusStrip", "children": [
+      { "id": "lblPath", "type": "StatusLabel", "text": "", "icon": "\uE8B7", "spring": true },
+      { "id": "lblCount", "type": "StatusLabel", "text": "" }
+    ] },
+    { "id": "split", "type": "SplitContainer", "dock": "fill", "splitterDistance": 260, "fixedPanel": "panel1", "panel1MinSize": 160, "panel2MinSize": 240,
+      "events": { "SplitterMoved": "OnSplitterMoved" }, "children": [
+      { "id": "paneLeft", "type": "SplitterPanel", "children": [
+        { "id": "tree", "type": "TreeView", "dock": "fill", "style": { "border": "none", "borderRadius": 0, "background": "transparent" },
+          "events": { "AfterSelect": "OnFolderSelected", "AfterExpand": "OnFolderExpanded" } }
+      ] },
+      { "id": "paneRight", "type": "SplitterPanel", "children": [
+        { "id": "files", "type": "ListView", "dock": "fill", "multiSelect": true, "style": { "border": "none", "borderRadius": 0, "background": "transparent" },
+          "columns": [ { "header": "Name", "width": 300 }, { "header": "Modified", "width": 160 }, { "header": "Type", "width": 120 }, { "header": "Size", "width": 100 } ],
+          "events": { "ItemActivate": "OnOpen", "ColumnClick": "OnSort", "SelectedIndexChanged": "OnFileSelected" } }
+      ] }
+    ] }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "form": "LoginDemo.LoginForm",
+  "title": "Nelian.Forms - Sign in",
+  "width": 440,
+  "height": 520,
+  "minWidth": 360,
+  "minHeight": 460,
+  "theme": "system",
+  "events": { "Shown": "OnFormShown" },
+  "controls": [
+    {
+      "id": "pnlCard", "type": "Panel",
+      "x": 24, "y": 24, "width": 392, "height": 472, "anchor": "top,bottom,left,right",
+      "animations": [ { "on": "mount", "preset": "fadeUp" } ],
+      "children": [
+        { "id": "lblTitle", "type": "Label", "text": "Welcome back", "variant": "title",
+          "x": 28, "y": 32, "width": 336, "anchor": "top,left,right" },
+        { "id": "lblSubtitle", "type": "Label", "text": "Sign in to your account to continue.", "variant": "caption",
+          "x": 28, "y": 76, "width": 336, "anchor": "top,left,right" },
+
+        { "id": "lblUser", "type": "Label", "text": "User name", "x": 28, "y": 124 },
+        { "id": "txtUser", "type": "TextBox", "placeholder": "user_name",
+          "x": 28, "y": 148, "width": 336, "anchor": "top,left,right", "maxLength": 16,
+          "events": { "TextChanged": "OnCredentialsChanged", "Submit": "OnUserSubmit" } },
+
+        { "id": "lblPass", "type": "Label", "text": "Password", "x": 28, "y": 196 },
+        { "id": "txtPass", "type": "TextBox", "password": true, "placeholder": "••••••••",
+          "x": 28, "y": 220, "width": 336, "anchor": "top,left,right",
+          "events": { "TextChanged": "OnCredentialsChanged", "Submit": { "handler": "OnLoginClick", "busy": true } } },
+
+        { "id": "chkShow", "type": "CheckBox", "text": "Show password", "x": 28, "y": 262,
+          "events": { "CheckedChanged": "OnShowPasswordChanged" } },
+
+        { "id": "lblStatus", "type": "Label", "text": "", "variant": "caption",
+          "x": 28, "y": 312, "width": 336, "anchor": "top,left,right" },
+
+        { "id": "btnLogin", "type": "Button", "text": "Sign in", "variant": "accent", "enabled": false,
+          "x": 28, "y": 400, "width": 336, "height": 36, "anchor": "bottom,left,right",
+          "events": { "Click": { "handler": "OnLoginClick", "busy": true } } },
+        { "id": "btnForgot", "type": "Button", "text": "Forgot password", "variant": "subtle",
+          "x": 128, "y": 360, "width": 136, "anchor": "bottom",
+          "events": { "Click": "OnForgotClick" } }
+      ]
+    }
+  ]
+}

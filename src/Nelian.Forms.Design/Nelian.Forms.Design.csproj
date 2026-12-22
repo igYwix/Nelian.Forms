@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Design-time services shared by the nforms CLI and Cheren IDE: schema checks, binding an event
+    (schema + handler stub, never touching existing code) and opening an editor at the stub.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Nelian.Forms.Design</PackageId>
+    <Description>Design-time services for Nelian.Forms: schema checks, event binding and handler stubs.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Nelian.Forms.Generator\Shared\*.cs" Link="Schema\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

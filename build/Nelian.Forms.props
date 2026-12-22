@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Imported by projects that reference Nelian.Forms (NuGet build/), and directly by the samples in this repo.
+    Every *.pui.json becomes an input of the source generator.
+  -->
+  <PropertyGroup>
+    <!-- Embed the schema's source path so a Debug run reloads the form when the file changes. -->
+    <NelianFormsHotReload Condition="'$(NelianFormsHotReload)' == '' and '$(Configuration)' == 'Debug'">true</NelianFormsHotReload>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="NelianFormsHotReload" />
+    <AdditionalFiles Include="**/*.pui.json" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,66 @@
+{
+  "form": "Shell.MainForm",
+  "title": "@App.Title",
+  "width": 960,
+  "height": 600,
+  "minWidth": 720,
+  "minHeight": 480,
+  "theme": "dark",
+  "titleBar": "custom",
+  "events": { "Shown": "OnShown", "KeyDown": "OnKeyDown" },
+  "controls": [
+    { "id": "bar", "type": "Panel", "dock": "top", "height": 32, "surface": "none", "dragRegion": true, "children": [
+      { "id": "lblTitle", "type": "Label", "text": "@App.Title", "variant": "caption", "x": 12, "y": 8 },
+      { "id": "winButtons", "type": "WindowButtons", "x": 822, "y": 0, "width": 138, "height": 32, "anchor": "top,right" }
+    ] },
+    { "id": "nav", "type": "NavigationView", "dock": "left", "width": 80, "compact": true, "selectedIndex": 0, "events": { "SelectionChanged": "OnNavChanged" }, "children": [
+      { "id": "navHome", "type": "NavigationItem", "text": "@Nav.Home", "icon": "\uE80F" },
+      { "id": "navSkins", "type": "NavigationItem", "text": "@Nav.Skins", "icon": "\uE77B" },
+      { "id": "navSettings", "type": "NavigationItem", "text": "@Nav.Settings", "icon": "\uE713" },
+      { "id": "navLogs", "type": "NavigationItem", "text": "@Nav.Logs", "icon": "\uE9F9", "footer": true, "badge": "3" }
+    ] },
+    { "id": "pages", "type": "TabControl", "transition": "fade", "dock": "fill", "headerVisible": false, "style": { "borderRadius": "12px 0 0 0", "border": "0" }, "children": [
+      { "id": "pgHome", "type": "TabPage", "text": "Home", "children": [
+        { "id": "lblWelcome", "type": "Label", "text": "@Home.Welcome", "variant": "title", "x": 32, "y": 28 },
+        { "id": "info", "type": "InfoBar", "severity": "warning", "title": "Java", "text": "Java 21 was not found; it will be downloaded.", "x": 32, "y": 84, "width": 600, "anchor": "top,left,right" },
+        { "id": "skin", "type": "HtmlView", "src": "assets/skin.html", "contextMenu": "ctxSkin", "x": 32, "y": 152, "width": 320, "height": 320, "style": { "borderRadius": "8px", "background": "var(--nf-surface)" }, "events": { "Message": "OnSkinMessage" } },
+        { "id": "ring", "type": "ProgressRing", "active": false, "x": 384, "y": 160 },
+        { "id": "btnPlay", "type": "Button", "text": "@Home.Play", "variant": "accent", "x": 384, "y": 432, "width": 160, "height": 40, "events": { "Click": { "handler": "OnPlayClick", "busy": true } } }
+      ] },
+      { "id": "pgSkins", "type": "TabPage", "text": "Skins", "children": [
+        { "id": "flowSkins", "type": "FlowLayoutPanel", "x": 24, "y": 24, "width": 832, "height": 520, "anchor": "top,bottom,left,right", "autoScroll": true, "spacing": 12, "children": [
+          { "id": "s1", "type": "Panel", "width": 120, "height": 160 }, { "id": "s2", "type": "Panel", "width": 120, "height": 160 },
+          { "id": "s3", "type": "Panel", "width": 120, "height": 160 }, { "id": "s4", "type": "Panel", "width": 120, "height": 160 },
+          { "id": "s5", "type": "Panel", "width": 120, "height": 160 }, { "id": "s6", "type": "Panel", "width": 120, "height": 160 },
+          { "id": "s7", "type": "Panel", "width": 120, "height": 160 }, { "id": "s8", "type": "Panel", "width": 120, "height": 160 }
+        ] }
+      ] },
+      { "id": "pgSettings", "type": "TabPage", "text": "Settings", "autoScroll": true, "children": [
+        { "id": "lblSettings", "type": "Label", "text": "@Set.Title", "variant": "title", "x": 32, "y": 28 },
+        { "id": "stackSettings", "type": "StackPanel", "x": 32, "y": 84, "width": 640, "anchor": "top,left,right", "spacing": 4, "children": [
+          { "id": "cardDiscord", "type": "SettingsCard", "text": "@Set.Discord", "description": "@Set.DiscordDesc", "icon": "\uE8BD", "children": [
+            { "id": "tglDiscord", "type": "ToggleSwitch", "checked": true, "events": { "CheckedChanged": "OnDiscordChanged" } }
+          ] },
+          { "id": "cardTheme", "type": "SettingsCard", "text": "@Set.Theme", "description": "@Set.ThemeDesc", "icon": "\uE790", "children": [
+            { "id": "cmbTheme", "type": "ComboBox", "items": [ "system", "light", "dark" ], "selectedIndex": 2, "width": 140, "events": { "SelectedIndexChanged": "OnThemeChanged" } }
+          ] },
+          { "id": "cardLang", "type": "SettingsCard", "text": "@Set.Language", "icon": "\uE774", "children": [
+            { "id": "cmbLang", "type": "ComboBox", "items": [ "English", "Türkçe" ], "selectedIndex": 0, "width": 140, "events": { "SelectedIndexChanged": "OnLanguageChanged" } }
+          ] },
+          { "id": "cardMemory", "type": "SettingsCard", "text": "@Set.Memory", "icon": "\uE950", "children": [
+            { "id": "trkMemory", "type": "TrackBar", "minimum": 1, "maximum": 16, "value": 4, "width": 180 },
+            { "id": "numMemory", "type": "NumericUpDown", "minimum": 1, "maximum": 16, "value": 4, "width": 80 }
+          ] },
+          { "id": "cardCrash", "type": "SettingsCard", "text": "@Set.Crash", "icon": "\uE7BA", "clickable": true, "events": { "Click": "OnCrashCardClick" } }
+        ] }
+      ] },
+      { "id": "pgLogs", "type": "TabPage", "text": "Logs", "children": [
+        { "id": "lstLogs", "type": "ListBox", "items": [ "[INFO] App started", "[INFO] Java 21 found", "[WARN] Discord is closed" ], "x": 24, "y": 24, "width": 832, "height": 520, "anchor": "top,bottom,left,right" }
+      ] }
+    ] },
+    { "id": "ctxSkin", "type": "ContextMenu", "children": [
+      { "id": "mnuReload", "type": "MenuItem", "text": "@Menu.Reload", "events": { "Click": "OnReloadSkin" } },
+      { "id": "mnuCopy", "type": "MenuItem", "text": "@Menu.Copy", "shortcut": "Ctrl+C" }
+    ] }
+  ]
+}

@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Gallery/Gallery.csproj" />
+    <Project Path="samples/LoginDemo/LoginDemo.csproj" />
+    <Project Path="samples/Shell/Shell.csproj" />
+    <Project Path="samples/Explorer/Explorer.csproj" />
+    <Project Path="samples/Showcase/Showcase.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Nelian.Forms.Design/Nelian.Forms.Design.csproj" />
+    <Project Path="src/Nelian.Forms.Generator/Nelian.Forms.Generator.csproj" />
+    <Project Path="src/Nelian.Forms/Nelian.Forms.csproj" />
+    <Project Path="src/nforms/nforms.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nelian.Forms.Tests/Nelian.Forms.Tests.csproj" />
+  </Folder>
+</Solution>

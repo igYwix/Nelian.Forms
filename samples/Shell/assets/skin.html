@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><script src="/__nf/htmlview.js"></script>
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;font:12px "Segoe UI",system-ui;color:#aaa}canvas{display:block;width:100%;height:100%}#t{position:absolute;left:12px;bottom:8px}</style>
+</head><body><canvas id="c"></canvas><div id="t">yaw 0</div>
+<script>
+// A canvas of the app's own: draws, receives "yaw" from C#, reports clicks.
+const c = document.getElementById('c'), g = c.getContext('2d');
+let yaw = 0, t0 = performance.now();
+function draw(now) {
+  const w = c.width = c.clientWidth * devicePixelRatio, h = c.height = c.clientHeight * devicePixelRatio;
+  const a = yaw * Math.PI / 180 + (now - t0) / 2000, s = Math.min(w, h) * .28;
+  g.clearRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2);
+  const pts = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,z]) => [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)]);
+  g.fillStyle = getComputedStyle(parent.document.documentElement).getPropertyValue('--nf-accent') || '#6F5FD0';
+  g.globalAlpha = .9; g.beginPath(); pts.forEach(([x, z], i) => { const px = x * s, py = -s + z * s * .35; i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.fill();
+  g.globalAlpha = .6; g.fillRect(-s * .7, -s * .6, s * 1.4, s * 1.6); g.restore();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+nelian.onMessage(m => { if (m && m.yaw != null) { yaw = m.yaw; document.getElementById('t').textContent = 'yaw ' + yaw; } });
+c.addEventListener('click', e => nelian.post({ clicked: true, x: e.offsetX, y: e.offsetY }));
+</script></body></html>

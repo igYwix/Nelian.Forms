@@ -1,0 +1,64 @@
+{
+  "form": "Gallery.MainForm",
+  "title": "Nelian.Forms Gallery",
+  "width": 820,
+  "height": 600,
+  "minWidth": 640,
+  "minHeight": 480,
+  "theme": "system",
+  "acceptButton": "btnAdd",
+  "events": { "Shown": "OnShown", "KeyDown": "OnKeyDown" },
+  "controls": [
+    { "id": "menu", "type": "MenuStrip", "children": [
+      { "id": "mnuFile", "type": "MenuItem", "text": "File", "children": [
+        { "id": "mnuOpen", "type": "MenuItem", "text": "Open…", "shortcut": "Ctrl+O", "events": { "Click": "OnOpenClick" } },
+        { "id": "mnuAbout", "type": "MenuItem", "text": "About…", "events": { "Click": "OnAboutClick" } },
+        { "id": "sep1", "type": "MenuSeparator" },
+        { "id": "mnuExit", "type": "MenuItem", "text": "Exit", "shortcut": "Ctrl+Q", "events": { "Click": "OnExitClick" } }
+      ] },
+      { "id": "mnuView", "type": "MenuItem", "text": "View", "children": [
+        { "id": "mnuTimer", "type": "MenuItem", "text": "Run timer", "checked": false, "events": { "Click": "OnTimerMenuClick" } },
+        { "id": "mnuTheme", "type": "MenuItem", "text": "More", "children": [
+          { "id": "mnuDeep", "type": "MenuItem", "text": "Nested item", "events": { "Click": "OnDeepClick" } }
+        ] }
+      ] }
+    ] },
+    { "id": "pnlSide", "type": "Panel", "dock": "left", "width": 240, "surface": "none", "style": { "borderRight": "1px solid var(--nf-surface-line)" }, "children": [
+      { "id": "picLogo", "type": "PictureBox", "image": "assets/logo.svg", "x": 16, "y": 16, "width": 48, "height": 48 },
+      { "id": "lblApp", "type": "Label", "text": "Gallery", "variant": "subtitle", "x": 76, "y": 26 },
+      { "id": "grpSize", "type": "GroupBox", "text": "Size", "x": 16, "y": 80, "width": 208, "height": 120, "children": [
+        { "id": "rbSmall", "type": "RadioButton", "text": "Small", "x": 12, "y": 32, "checked": true, "events": { "CheckedChanged": "OnSizeChanged" } },
+        { "id": "rbMedium", "type": "RadioButton", "text": "Medium", "x": 12, "y": 60, "events": { "CheckedChanged": "OnSizeChanged" } },
+        { "id": "rbLarge", "type": "RadioButton", "text": "Large", "x": 104, "y": 32, "events": { "CheckedChanged": "OnSizeChanged" } }
+      ] },
+      { "id": "lblColor", "type": "Label", "text": "Colour", "x": 16, "y": 216 },
+      { "id": "cmbColor", "type": "ComboBox", "items": [ "Purple", "Teal", "Orange" ], "selectedIndex": 0, "x": 16, "y": 240, "width": 208, "events": { "SelectedIndexChanged": "OnColorChanged" } },
+      { "id": "lblQty", "type": "Label", "text": "Quantity", "x": 16, "y": 284 },
+      { "id": "numQty", "type": "NumericUpDown", "value": 1, "minimum": 1, "maximum": 99, "x": 16, "y": 308, "width": 100, "events": { "ValueChanged": "OnQtyChanged" } },
+      { "id": "lblVolume", "type": "Label", "text": "Volume", "x": 16, "y": 352 },
+      { "id": "trkVolume", "type": "TrackBar", "maximum": 100, "value": 40, "x": 16, "y": 372, "width": 208, "events": { "ValueChanged": "OnVolumeChanged" } },
+      { "id": "dtpDate", "type": "DateTimePicker", "value": "2026-12-20", "x": 16, "y": 416, "width": 208 },
+      { "id": "lnkSite", "type": "LinkLabel", "text": "About this sample", "x": 16, "y": 460, "events": { "LinkClicked": "OnAboutClick" } }
+    ] },
+    { "id": "pnlStatus", "type": "Panel", "dock": "bottom", "height": 32, "surface": "none", "style": { "borderTop": "1px solid var(--nf-surface-line)" }, "children": [
+      { "id": "lblStatus", "type": "Label", "text": "Ready", "variant": "caption", "x": 12, "y": 8, "width": 360 },
+      { "id": "prgWork", "type": "ProgressBar", "value": 0, "x": 380, "y": 14, "width": 160, "anchor": "top,right" }
+    ] },
+    { "id": "tabs", "type": "TabControl", "dock": "fill", "style": { "margin": "12px", "border": "1px solid var(--nf-surface-line)" }, "children": [
+      { "id": "tabOrders", "type": "TabPage", "text": "Orders", "children": [
+        { "id": "txtItem", "type": "TextBox", "placeholder": "Item name", "x": 12, "y": 12, "width": 300 },
+        { "id": "btnAdd", "type": "Button", "text": "Add", "variant": "accent", "x": 320, "y": 12, "width": 80, "events": { "Click": "OnAddClick" } },
+        { "id": "btnRemove", "type": "Button", "text": "Remove", "x": 408, "y": 12, "width": 90, "enabled": false, "events": { "Click": { "handler": "OnRemoveClick", "busy": true } } },
+        { "id": "grid", "type": "DataGrid", "x": 12, "y": 56, "width": 530, "height": 380, "anchor": "top,bottom,left,right", "multiSelect": true,
+          "columns": [ { "header": "Item" }, { "header": "Size" }, { "header": "Colour" }, { "header": "Qty", "width": 60 }, { "header": "Paid", "width": 60 } ],
+          "events": { "SelectionChanged": "OnGridSelection", "CellDoubleClick": "OnGridDoubleClick" } }
+      ] },
+      { "id": "tabNotes", "type": "TabPage", "text": "Notes", "children": [
+        { "id": "lstTags", "type": "ListBox", "items": [ "Urgent", "Gift", "Fragile", "Express" ], "multiSelect": true, "x": 12, "y": 12, "width": 160, "height": 160, "events": { "SelectedIndexChanged": "OnTagsChanged" } },
+        { "id": "txtNotes", "type": "TextBox", "multiline": true, "placeholder": "Notes (Ctrl+Enter saves)", "x": 184, "y": 12, "width": 358, "height": 160, "anchor": "top,left,right", "events": { "Submit": "OnNotesSubmit" } },
+        { "id": "chkShip", "type": "CheckBox", "text": "Ship today", "x": 12, "y": 184 }
+      ] }
+    ] },
+    { "id": "tmrWork", "type": "Timer", "interval": 120, "events": { "Tick": "OnTimerTick" } }
+  ]
+}
