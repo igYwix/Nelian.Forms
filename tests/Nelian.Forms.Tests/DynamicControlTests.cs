@@ -57,6 +57,24 @@ public class DynamicControlTests
     }
 
     [Fact]
+    public void Add_BringsTheTextsOfItsKeys()
+    {
+        Application.Strings = k => k switch { "Row.Last" => "Last used", "Row.Remove" => "Remove", _ => null };
+        try
+        {
+            var (f, h) = Start();
+            f.pnl.Controls.Add(new Button("btnKey") { Text = "@Row.Last", Tooltip = "@Row.Remove" });
+            var strings = h.Of("add").Single()["strings"]!;
+            Assert.Equal("Last used", (string?)strings["Row.Last"]);
+            Assert.Equal("Remove", (string?)strings["Row.Remove"]);
+
+            f.pnl.Controls.Add(new Button("btnPlain") { Text = "Save" });
+            Assert.Null(h.Of("add").Last()["strings"]);
+        }
+        finally { Application.Strings = null; foreach (var x in Form.OpenForms) x.OnClosed(); }
+    }
+
+    [Fact]
     public void Remove_TakesChildrenToo_AndDuplicateIdsAreRefused()
     {
         var (f, h) = Start();

@@ -125,7 +125,10 @@ public abstract class Form
         {
             var state = new JsonObject();
             foreach (var x in all) if (x.Snapshot() is { } s) state[x.PageId] = s;
-            SendOrQueue(new JsonObject { ["t"] = "add", ["def"] = def.DeepClone(), ["parent"] = parent?.PageId, ["index"] = index, ["state"] = state });
+            var add = new JsonObject { ["t"] = "add", ["def"] = def.DeepClone(), ["parent"] = parent?.PageId, ["index"] = index, ["state"] = state };
+            // The page only knows the "@key" texts it was rendered with: bring the new control's own.
+            if (Application.StringsFor(def, state) is { Count: > 0 } strings) add["strings"] = strings;
+            SendOrQueue(add);
             foreach (var x in all) foreach (var ev in x.Listens) ListenControl(x.PageId, ev, true);
         }
         if (_shown) foreach (var x in all) x.OnShown();

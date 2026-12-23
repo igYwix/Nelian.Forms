@@ -108,7 +108,7 @@
       case 'winstate': winState(m.state); break;
       case 'html': if (e && e.html) e.html.receive(m); break;
       case 'ctxmenu': if (e) Menus.context(e, m.x, m.y, null); break;
-      case 'add': addControl(m.def, m.parent, m.index, m.state); break;
+      case 'add': if (m.strings) Object.assign(strings, m.strings); addControl(m.def, m.parent, m.index, m.state); break;
       case 'remove': if (e) removeControl(e); break;
       case 'zorder': if (e) zOrder(e, m.front); break;
       case 'rtb': if (e && e.rtb) rtbAppend(e, m); break;
