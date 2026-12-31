@@ -4,8 +4,9 @@
     Every *.pui.json becomes an input of the source generator.
   -->
   <PropertyGroup>
-    <!-- Embed the schema's source path so a Debug run reloads the form when the file changes. -->
-    <NelianFormsHotReload Condition="'$(NelianFormsHotReload)' == '' and '$(Configuration)' == 'Debug'">true</NelianFormsHotReload>
+    <!-- Embed the schema's source path so a Debug run reloads the form when the file changes.
+         NuGet imports this before the SDK sets its default Configuration (Debug): empty means Debug here. -->
+    <NelianFormsHotReload Condition="'$(NelianFormsHotReload)' == '' and ('$(Configuration)' == 'Debug' or '$(Configuration)' == '')">true</NelianFormsHotReload>
   </PropertyGroup>
   <ItemGroup>
     <CompilerVisibleProperty Include="NelianFormsHotReload" />
