@@ -93,7 +93,7 @@
       case 'focus': if (e) focusEntry(e); break;
       case 'animate': if (e && e.node) play(e.node, m.a); break;
       case 'error': devNotice(m.msg); break;
-      case 'schema': render(m.schema, m.state); break;
+      case 'schema': if (m.strings) strings = m.strings; render(m.schema, m.state); break;
       case 'dialog': Dialogs.push(m); break;
       case 'listen': if (m.on) listening.add(m.ev); else listening.delete(m.ev); break;
       case 'strings': strings = m.strings || {}; render(m.schema || schema, m.state); break;

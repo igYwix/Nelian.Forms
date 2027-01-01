@@ -89,6 +89,8 @@ public abstract class Form
 
     internal IReadOnlyDictionary<string, Control> Registry => _controls;
     private bool _shown;
+    /// <summary>Page ids of controls added while running: not in the *.pui.json, so a hot reload has to bring them along.</summary>
+    private readonly HashSet<string> _added = new(StringComparer.Ordinal);
 
     /// <summary>Puts a control on the form (or in a container) while it runs; see <see cref="ControlCollection.Add"/>.</summary>
     internal void AddControl(Control c, Control? parent, int index)
@@ -119,6 +121,7 @@ public abstract class Form
         }
         if (index < 0 || index > list.Count) index = list.Count;
         list.Insert(index, def);
+        _added.Add(pageId);
 
         var all = new List<Control> { c };
         if (c is UserControl ucc) all.AddRange(_controls.Values.Where(x => x.Owner == ucc || (x.Owner != null && x.PageId.StartsWith(pageId + ".", StringComparison.Ordinal))));
@@ -144,6 +147,7 @@ public abstract class Form
         foreach (var x in gone)
         {
             _controls.Remove(x.PageId);
+            _added.Remove(x.PageId);
             try { x.OnFormClosed(); } catch (Exception ex) { ReportError(x.PageId + ".Removed", ex); }
             x.Form = null;
         }
@@ -749,8 +753,10 @@ public abstract class Form
     /// <summary>Hot reload: new layout, styles and defaults; values changed by code are kept.</summary>
     internal void ReloadSchema(JsonObject schema)
     {
+        var old = _schema;
         _schema = schema;
         UserControl.ExpandAll(this, _schema, _controls, null);
+        KeepAdded(old);
         ApplySchemaDefaults();
         if (schema["title"]?.GetValue<string>() is { } title)
             Title = title;
@@ -759,7 +765,26 @@ public abstract class Form
         if (unknown.Count > 0)
             Console.Error.WriteLine($"[Nelian.Forms] Hot reload: {string.Join(", ", unknown)} will have C# fields after the next build.");
 
-        SendOrQueue(new JsonObject { ["t"] = "schema", ["schema"] = schema.DeepClone(), ["state"] = StateSnapshot() });
+        var state = StateSnapshot();
+        SendOrQueue(new JsonObject { ["t"] = "schema", ["schema"] = schema.DeepClone(), ["state"] = state, ["strings"] = Application.StringsFor(schema, state) });
+    }
+
+    /// <summary>Puts the controls added while running into the reloaded schema, in the container they were in.</summary>
+    private void KeepAdded(JsonObject old)
+    {
+        if (_added.Count == 0) return;
+        // Parents come first: what was added to an added control is in its definition already.
+        foreach (var (def, parent, index) in AllControlsWithParent(old).ToList())
+        {
+            if (def["id"]?.GetValue<string>() is not { } id || !_added.Contains(id)) continue;
+            var now = AllControls(_schema).ToList();
+            if (now.Any(d => d["id"]?.GetValue<string>() == id)) continue;
+            // Its container is gone from the form: back to the form itself is no place for it.
+            if ((parent == null ? _schema : now.FirstOrDefault(d => d["id"]?.GetValue<string>() == parent)) is not { } into) continue;
+            string key = parent == null ? "controls" : "children";
+            var list = into[key] as JsonArray ?? (JsonArray)(into[key] = new JsonArray());
+            list.Insert(Math.Min(index, list.Count), def.DeepClone());
+        }
     }
 
     private void ApplySchemaDefaults()

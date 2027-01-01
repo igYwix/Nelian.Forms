@@ -347,7 +347,7 @@ Reported at build time with the line and column in the schema file.
 
 In Debug builds a running window watches its `*.pui.json`: save it and layout, styles and animations change at once, while
 values set in code or typed by the user stay. A schema with errors is not loaded and the reason is written to the console.
-New controls get their C# fields at the next build. `NELIAN_FORMS_HOTRELOAD=0` turns it off; Release builds do not have it.
+Controls added by code stay, and forms in an `EmbeddedHost` reload too. New controls get their C# fields at the next build. `NELIAN_FORMS_HOTRELOAD=0` turns it off; Release builds do not have it.
 
 ## Repository
 

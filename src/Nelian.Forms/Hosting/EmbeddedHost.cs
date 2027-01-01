@@ -14,10 +14,11 @@ namespace Nelian.Forms.Hosting;
 /// <c>window.external.sendMessage(text)</c> and <c>window.external.receiveMessage(callback)</c> for your transport.
 /// Window operations (title, close, state...) are reported through events; there is no window of its own.
 /// </summary>
-public sealed class EmbeddedHost : IFormHost
+public sealed class EmbeddedHost : IFormHost, IDisposable
 {
     private readonly Form _form;
     private readonly Action<string> _send;
+    private HotReload? _hotReload;
 
     public EmbeddedHost(Form form, Action<string> send)
     {
@@ -31,11 +32,19 @@ public sealed class EmbeddedHost : IFormHost
     /// <summary>The form's page: call once (it raises the form's Load), then load it in your frame.</summary>
     public string BuildPage(string bridgeScript, string theme = "dark")
     {
+        _hotReload ??= HotReload.TryStart(_form, _form.SchemaPathForHost);
         var config = _form.BeginRender();
         config["chrome"] = "embedded";
         string os = OperatingSystem.IsWindows() ? "win" : OperatingSystem.IsMacOS() ? "mac" : "linux";
         string th = _form.Schema["theme"]?.GetValue<string>() ?? theme;
         return HtmlPage.Build(_form.Title, config, th, os, null, bridgeScript);
+    }
+
+    /// <summary>Stops watching the form's *.pui.json (Debug builds). The form itself is yours to close.</summary>
+    public void Dispose()
+    {
+        _hotReload?.Dispose();
+        _hotReload = null;
     }
 
     /// <summary>A message the page sent (window.external.sendMessage).</summary>

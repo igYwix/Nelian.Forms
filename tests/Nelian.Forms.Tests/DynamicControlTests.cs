@@ -57,6 +57,56 @@ public class DynamicControlTests
     }
 
     [Fact]
+    public void HotReload_KeepsControlsAddedByCode()
+    {
+        var (f, h) = Start();
+        var inner = new Panel("added");
+        f.pnl.Controls.Add(inner);
+        inner.Controls.Add(new Label("deep") { Text = "x" });
+        f.Controls.Add(new Button("top") { Text = "Top" }, 0);
+        var gone = new Button("gone");
+        f.pnl.Controls.Add(gone);
+        gone.Remove();
+
+        var file = Form.ParseSchema("{ \"form\": \"Tests.HostForm\", \"width\": 600, \"height\": 400, \"controls\": [ { \"id\": \"pnl\", \"type\": \"Panel\", \"x\": 99, \"y\": 10, \"width\": 300, \"height\": 200 }, { \"id\": \"tmr\", \"type\": \"Timer\" } ] }");
+        f.ReloadSchema(file);
+        f.ReloadSchema(Form.ParseSchema("{ \"form\": \"Tests.HostForm\", \"controls\": [ { \"id\": \"pnl\", \"type\": \"Panel\", \"x\": 50 }, { \"id\": \"tmr\", \"type\": \"Timer\" } ] }"));
+
+        var sent = h.Of("schema").Last()["schema"]!.AsObject();
+        var all = Form.AllControlsWithParent(sent).Select(c => ((string?)c.Def["id"], c.Parent)).ToList();
+        Assert.Equal(new[] { ("top", null), ("pnl", null), ("added", "pnl"), ("deep", "added"), ("tmr", (string?)null) }, all);
+        Assert.Equal(50, (int?)Form.AllControls(sent).First(d => (string?)d["id"] == "pnl")["x"]);
+        Assert.Same(f.pnl, inner.Parent);
+    }
+
+    [Fact]
+    public async Task HotReload_WorksInAnEmbeddedHost()
+    {
+        string path = Path.Combine(Path.GetTempPath(), "nf-" + Guid.NewGuid().ToString("N") + ".pui.json");
+        File.WriteAllText(path, new WatchedForm("").Json);
+        try
+        {
+            var f = new WatchedForm(path);
+            var sent = new System.Collections.Concurrent.ConcurrentQueue<string>();
+            using var host = new Hosting.EmbeddedHost(f, sent.Enqueue);
+            host.BuildPage("");
+            host.Receive("{\"t\":\"ready\",\"w\":600,\"h\":400}");
+            File.WriteAllText(path, f.Json.Replace("\"x\": 10", "\"x\": 77"));
+            for (int i = 0; i < 100 && !sent.Any(m => m.Contains("\"schema\"") && m.Contains("77")); i++) await Task.Delay(50);
+            Assert.Contains(sent, m => m.Contains("\"schema\"") && m.Contains("77"));
+        }
+        finally { File.Delete(path); }
+    }
+
+    private sealed class WatchedForm(string path) : Form
+    {
+        public string Json => "{ \"form\": \"Tests.WatchedForm\", \"width\": 600, \"height\": 400, \"controls\": [ { \"id\": \"btn\", \"type\": \"Button\", \"x\": 10, \"y\": 10 } ] }";
+        protected override string SchemaJson => Json;
+        protected override string? SchemaSourcePath => path;
+        protected override IEnumerable<Control> DesignerControls() => new Control[] { new Button("btn") };
+    }
+
+    [Fact]
     public void Add_BringsTheTextsOfItsKeys()
     {
         Application.Strings = k => k switch { "Row.Last" => "Last used", "Row.Remove" => "Remove", _ => null };
